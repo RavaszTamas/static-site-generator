@@ -1,5 +1,6 @@
 from enum import Enum
 import re
+from typing import List
 
 class BlockType(Enum):
     PARAGRAPH = "paragraph"
@@ -8,7 +9,11 @@ class BlockType(Enum):
     QUOTE = "quote"
     UNORDERED_LIST = "unordered_list"
     ORDERED_LIST = "ordered_list"
-    
+
+
+def markdown_to_blocks(text: str) -> List[str]:
+    return [x.strip() for x in text.split("\n\n") if x.strip() != ""]
+
     
 def block_to_block_type(text:str) -> BlockType:
     

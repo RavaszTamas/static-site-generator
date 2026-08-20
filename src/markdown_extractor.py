@@ -128,9 +128,6 @@ def text_to_text_nodes(text: str):
     )
 
 
-def markdown_to_blocks(text: str) -> List[str]:
-    return [x.strip() for x in text.split("\n\n") if x.strip() != ""]
-
 
 def extract_markdown_images(text: str) -> List[Tuple[str, str]]:
 
