@@ -21,7 +21,12 @@ class HtmlNode:
         if len(self.props) == 0:
             return ""
         
-        return " " + " ".join([f"{k}=\"{v}\"" for k,v in self.props.items()]) + " "
+        items =  " ".join([f"{k}=\"{v}\"" for k,v in self.props.items()])
+        
+        if len(items) == 0:
+            return ""
+        
+        return " " + items
     
 class LeafNode(HtmlNode):
     
@@ -29,7 +34,10 @@ class LeafNode(HtmlNode):
         super().__init__(tag, value, None, props)
     
     def to_html(self):
-        return f"<{self.tag}{self.props_to_html()}>{self.value}</{self.tag}>"
+        if self.tag == None:
+            return self.value
+        val = self.value or ""
+        return f"<{self.tag}{self.props_to_html()}>{val}</{self.tag}>"
     
     def __repr__(self):
         return f"tag={self.tag}, value={self.value}, props={self.props}"
@@ -48,7 +56,7 @@ class ParentNode(HtmlNode):
         if self.children is None or not self.children:
             raise ValueError("Missing children")
         children = "".join([node.to_html() for node in self.children])
-        return f"<{self.tag}>{children}</{self.tag}>"
+        return f"<{self.tag}{self.props_to_html()}>{children}</{self.tag}>"
     
     def __repr__(self):
         return f"tag={self.tag}, value={self.value}, props={self.props}"

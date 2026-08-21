@@ -2,7 +2,6 @@ from functools import reduce
 import re
 from typing import List, Tuple
 
-from htmlnode import LeafNode
 from textnode import TextNode, TextType
 
 
