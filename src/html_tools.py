@@ -16,7 +16,7 @@ def extract_title(markdown:str) -> str:
     return title.group(1).strip()
 
 
-def generate_page(from_path, template_path, dest_path):
+def generate_page(from_path, template_path, dest_path, basepath):
     print(f"Generating page {from_path} to {dest_path} using {template_path}")
     
     if not os.path.isfile(from_path):
@@ -35,6 +35,8 @@ def generate_page(from_path, template_path, dest_path):
     title = extract_title(from_content_md)
     template_content_html = template_content_html.replace("{{ Title }}", title)
     template_content_html = template_content_html.replace("{{ Content }}", html_content)
+    template_content_html = template_content_html.replace("href=\"/", f"href=\"{basepath}")
+    template_content_html = template_content_html.replace("src=\"/", f"src=\"{basepath}")
     
     if not os.path.isfile(dest_path):
         dir_name = os.path.dirname(dest_path)
@@ -45,7 +47,7 @@ def generate_page(from_path, template_path, dest_path):
         
 
 
-def generate_pages_recursive(content_root, template_file, target_dir):
+def generate_pages_recursive(content_root, template_file, target_dir, basepath):
     
     for root, _, files in os.walk(content_root):
         for file in files:
@@ -57,4 +59,4 @@ def generate_pages_recursive(content_root, template_file, target_dir):
             print(source_path)
             print(target_path)
             
-            generate_page(source_path, template_file, target_path)
+            generate_page(source_path, template_file, target_path, basepath)
