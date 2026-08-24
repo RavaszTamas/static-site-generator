@@ -38,8 +38,23 @@ def generate_page(from_path, template_path, dest_path):
     
     if not os.path.isfile(dest_path):
         dir_name = os.path.dirname(dest_path)
-        if not os.path.exists(dir_name):
-            os.makedirs(dir_name)
+        os.makedirs(dir_name, exist_ok=True)
         
     with open(dest_path, "w") as f:
         f.write(template_content_html)
+        
+
+
+def generate_pages_recursive(content_root, template_file, target_dir):
+    
+    for root, _, files in os.walk(content_root):
+        for file in files:
+            source_path = os.path.join(root, file)
+            relative_path = os.path.relpath(source_path, content_root)
+            relative_path = os.path.splitext(relative_path)[0] + ".html"
+            target_path = os.path.join(target_dir, relative_path)
+            
+            print(source_path)
+            print(target_path)
+            
+            generate_page(source_path, template_file, target_path)
